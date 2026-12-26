@@ -146,10 +146,24 @@ main {
   width: 100%;
   margin: 24px auto 0 auto;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 0.85rem;
   color: #6b6057;
   font-weight: 500;
+}
+
+.github-link {
+  color: #6b6057;
+  text-decoration: none;
+  border-bottom: 1px dashed #a89f96;
+}
+
+.github-link:hover {
+  color: #2b2623;
+  border-bottom-color: #2b2623;
 }
 
 /* Modal */
