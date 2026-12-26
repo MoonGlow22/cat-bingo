@@ -473,7 +473,7 @@ exportBtn.addEventListener("click", async () => {
   ctx.textBaseline = "top";
   ctx.fillStyle = "#2b2623";
   ctx.font = "bold 30px system-ui, -apple-system, sans-serif";
-  ctx.fillText("do your own cat bingo:", textX, qrY + 26);
+  ctx.fillText("make your own cat bingo:", textX, qrY + 26);
 
   ctx.fillStyle = "#4d433b";
   ctx.font = "24px system-ui, -apple-system, sans-serif";
