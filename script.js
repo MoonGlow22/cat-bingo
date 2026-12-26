@@ -430,21 +430,14 @@ exportBtn.addEventListener("click", async () => {
     ctx.stroke();
   }
 
-  // Footer
+  // Footer section: QR code on the left, text next to it, credit on the right
   const footerTop = pad + headerH + rows * cellH + (rows - 1) * gap + 24;
-
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  ctx.fillStyle = "#2b2623";
-  ctx.font = "bold 30px system-ui, -apple-system, sans-serif";
-  ctx.fillText("do your own cat bingo:", pad, footerTop + 26);
-
-  ctx.fillStyle = "#4d433b";
-  ctx.font = "24px system-ui, -apple-system, sans-serif";
-  ctx.fillText(SITE_URL, pad, footerTop + 72);
-
-  // QR code
   const qrSize = 128;
+  const qrX = pad;
+  const qrY = footerTop + 6;
+  const textX = qrX + qrSize + 28;
+
+  // Generate QR code and draw it on the bottom left
   const hiddenQr = document.getElementById("hiddenQr");
   hiddenQr.innerHTML = "";
 
@@ -461,8 +454,6 @@ exportBtn.addEventListener("click", async () => {
     await new Promise((res) => setTimeout(res, 120));
     const qrCanvas = hiddenQr.querySelector("canvas");
     const qrImg = hiddenQr.querySelector("img");
-    const qrX = canvasW - pad - qrSize;
-    const qrY = footerTop + 6;
 
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(qrX - 6, qrY - 6, qrSize + 12, qrSize + 12);
@@ -477,12 +468,23 @@ exportBtn.addEventListener("click", async () => {
     }
   }
 
-  // Bottom right signature
+  // Call-to-action text and URL next to the QR code
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = "#2b2623";
+  ctx.font = "bold 30px system-ui, -apple-system, sans-serif";
+  ctx.fillText("do your own cat bingo:", textX, qrY + 26);
+
+  ctx.fillStyle = "#4d433b";
+  ctx.font = "24px system-ui, -apple-system, sans-serif";
+  ctx.fillText(SITE_URL, textX, qrY + 72);
+
+  // Credit text on the right, vertically aligned with the QR code and link
   ctx.textAlign = "right";
-  ctx.textBaseline = "bottom";
+  ctx.textBaseline = "middle";
   ctx.fillStyle = "#6b6057";
   ctx.font = "500 20px system-ui, -apple-system, sans-serif";
-  ctx.fillText("website made by MoonGlow22", canvasW - pad, canvasH - 18);
+  ctx.fillText("website made by MoonGlow22", canvasW - pad, qrY + qrSize / 2);
 
   const link = document.createElement("a");
   link.download = "cat-bingo.png";
