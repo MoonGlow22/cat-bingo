@@ -1,7 +1,7 @@
-// Site linkini yayınladıktan sonra burayı güncelle (placeholder)
-const SITE_URL = "https://your-cat-bingo-url.pages.dev";
+// Update this after publishing the site link (placeholder)
+const SITE_URL = "https://cat-bingo.pages.dev";
 
-// 3 satır x 4 sütun — Moo Moo'lar yan yana, Calico ve Tortie yan yana
+// 3 rows x 4 columns — Moo Moos side by side, Calico and Tortie side by side
 const CATEGORIES = [
   "Orange 🍊",
   "Void",
@@ -131,7 +131,7 @@ function drawCell(idx, ctx, x, y, w, h) {
       drawCroppedImage(ctx, p, x, y + i * (itemH + gap), w, itemH);
     });
   } else if (cell.layout === "big-top") {
-    // 1. fotoğraf üstte tam genişlikte, diğerleri altta yan yana
+    // 1st photo full width on top, others side by side on the bottom
     const halfH = (h - gap) / 2;
     drawCroppedImage(ctx, cell.photos[0], x, y, w, halfH);
     const rest = cell.photos.slice(1);
@@ -140,7 +140,7 @@ function drawCell(idx, ctx, x, y, w, h) {
       drawCroppedImage(ctx, p, x + i * (itemW + gap), y + halfH + gap, itemW, halfH);
     });
   } else if (cell.layout === "big-bottom") {
-    // Diğerleri üstte yan yana, 1. fotoğraf altta tam genişlikte
+    // Others side by side on top, 1st photo full width on the bottom
     const halfH = (h - gap) / 2;
     const rest = cell.photos.slice(1);
     const itemW = (w - gap * (rest.length - 1)) / rest.length;
@@ -149,7 +149,7 @@ function drawCell(idx, ctx, x, y, w, h) {
     });
     drawCroppedImage(ctx, cell.photos[0], x, y + halfH + gap, w, halfH);
   } else if (cell.layout === "big-left") {
-    // 1. fotoğraf solda uzun, diğerleri sağda alt alta
+    // 1st photo tall on the left, others stacked vertically on the right
     const halfW = (w - gap) / 2;
     drawCroppedImage(ctx, cell.photos[0], x, y, halfW, h);
     const rest = cell.photos.slice(1);
@@ -158,7 +158,7 @@ function drawCell(idx, ctx, x, y, w, h) {
       drawCroppedImage(ctx, p, x + halfW + gap, y + i * (itemH + gap), halfW, itemH);
     });
   } else if (cell.layout === "big-right") {
-    // Diğerleri solda alt alta, 1. fotoğraf sağda uzun
+    // Others stacked vertically on the left, 1st photo tall on the right
     const halfW = (w - gap) / 2;
     const rest = cell.photos.slice(1);
     const itemH = (h - gap * (rest.length - 1)) / rest.length;
@@ -314,7 +314,7 @@ function renderModalPhotoList() {
     const actions = document.createElement("div");
     actions.className = "photo-actions";
 
-    // Yukarı taşı butonu
+    // Move up button
     const upBtn = document.createElement("button");
     upBtn.className = "btn small";
     upBtn.textContent = "↑";
@@ -327,7 +327,7 @@ function renderModalPhotoList() {
       refreshCellPreview(activeCellIndex);
     });
 
-    // Aşağı taşı butonu
+    // Move down button
     const downBtn = document.createElement("button");
     downBtn.className = "btn small";
     downBtn.textContent = "↓";
@@ -389,18 +389,18 @@ exportBtn.addEventListener("click", async () => {
   canvas.height = canvasH;
   const ctx = canvas.getContext("2d");
 
-  // Arka plan
+  // Background
   ctx.fillStyle = "#f4f1ea";
   ctx.fillRect(0, 0, canvasW, canvasH);
 
-  // Başlık
+  // Title
   ctx.fillStyle = "#2b2623";
   ctx.font = "bold 56px system-ui, -apple-system, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText("CAT BINGO", canvasW / 2, pad + headerH / 2 - 10);
 
-  // 3x4 Kareleri çiz
+  // Draw 3x4 cells
   for (let i = 0; i < CATEGORIES.length; i++) {
     const r = Math.floor(i / cols);
     const c = i % cols;
@@ -430,7 +430,7 @@ exportBtn.addEventListener("click", async () => {
     ctx.stroke();
   }
 
-  // Alt kısım (Footer)
+  // Footer
   const footerTop = pad + headerH + rows * cellH + (rows - 1) * gap + 24;
 
   ctx.textAlign = "left";
@@ -443,7 +443,7 @@ exportBtn.addEventListener("click", async () => {
   ctx.font = "24px system-ui, -apple-system, sans-serif";
   ctx.fillText(SITE_URL, pad, footerTop + 72);
 
-  // QR kod
+  // QR code
   const qrSize = 128;
   const hiddenQr = document.getElementById("hiddenQr");
   hiddenQr.innerHTML = "";
@@ -477,7 +477,7 @@ exportBtn.addEventListener("click", async () => {
     }
   }
 
-  // Sağ alt imza
+  // Bottom right signature
   ctx.textAlign = "right";
   ctx.textBaseline = "bottom";
   ctx.fillStyle = "#6b6057";
@@ -490,7 +490,7 @@ exportBtn.addEventListener("click", async () => {
   link.click();
 });
 
-// Kaydetme ve Yükleme (Local JSON)
+// Save and Load (Local JSON)
 const saveProgressBtn = document.getElementById("saveProgressBtn");
 const loadProgressInput = document.getElementById("loadProgressInput");
 const saveModal = document.getElementById("saveModal");
