@@ -37,6 +37,7 @@ const layoutSelect = document.getElementById("layoutSelect");
 const photoList = document.getElementById("photoList");
 const exportBtn = document.getElementById("exportBtn");
 const clearBtn = document.getElementById("clearBtn");
+const userNameInput = document.getElementById("userNameInput");
 
 function initGrid() {
   bingoGrid.innerHTML = "";
@@ -362,6 +363,7 @@ function renderModalPhotoList() {
 
 clearBtn.addEventListener("click", () => {
   if (!confirm("Clear all photos from every square?")) return;
+  userNameInput.value = "";
   state.forEach((cell, idx) => {
     cell.photos = [];
     cell.layout = "auto";
