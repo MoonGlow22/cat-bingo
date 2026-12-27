@@ -372,6 +372,7 @@ clearBtn.addEventListener("click", () => {
 });
 
 exportBtn.addEventListener("click", async () => {
+  const userName = userNameInput.value.trim();
   const cols = 4;
   const rows = 3;
   const cellW = 360;
@@ -380,7 +381,7 @@ exportBtn.addEventListener("click", async () => {
   const cellH = imgH + labelH;
   const gap = 20;
   const pad = 40;
-  const headerH = 100;
+  const headerH = userName ? 132 : 100;
   const footerH = 185;
 
   const canvasW = pad * 2 + cols * cellW + (cols - 1) * gap;
@@ -390,6 +391,24 @@ exportBtn.addEventListener("click", async () => {
   canvas.width = canvasW;
   canvas.height = canvasH;
   const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#f4f1ea";
+  ctx.fillRect(0, 0, canvasW, canvasH);
+
+  // Title
+  ctx.fillStyle = "#2b2623";
+  ctx.font = "bold 56px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("CAT BINGO", canvasW / 2, pad + (userName ? 38 : headerH / 2 - 10));
+
+  // Optional user name subtitle directly under "CAT BINGO"
+  if (userName) {
+    ctx.fillStyle = "#5c534c";
+    ctx.font = "600 28px system-ui, -apple-system, sans-serif";
+    ctx.fillText(`Bingo card from ${userName}`, canvasW / 2, pad + 88);
+  }
 
   // Background
   ctx.fillStyle = "#f4f1ea";
@@ -516,6 +535,7 @@ cancelSaveBtn.addEventListener("click", closeSaveModal);
 confirmSaveBtn.addEventListener("click", () => {
   const payload = {
     version: 1,
+    userName: userNameInput.value.trim(),
     categories: CATEGORIES,
     cells: state.map((cell) => ({
       layout: cell.layout,
@@ -551,6 +571,8 @@ loadProgressInput.addEventListener("change", (e) => {
         alert("Invalid save file.");
         return;
       }
+
+      userNameInput.value = typeof data.userName === "string" ? data.userName : "";
 
       data.cells.forEach((savedCell, idx) => {
         if (!state[idx]) return;
