@@ -410,17 +410,6 @@ exportBtn.addEventListener("click", async () => {
     ctx.fillText(`Bingo card from ${userName}`, canvasW / 2, pad + 88);
   }
 
-  // Background
-  ctx.fillStyle = "#f4f1ea";
-  ctx.fillRect(0, 0, canvasW, canvasH);
-
-  // Title
-  ctx.fillStyle = "#2b2623";
-  ctx.font = "bold 56px system-ui, -apple-system, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("CAT BINGO", canvasW / 2, pad + headerH / 2 - 10);
-
   // Draw 3x4 cells
   for (let i = 0; i < CATEGORIES.length; i++) {
     const r = Math.floor(i / cols);
